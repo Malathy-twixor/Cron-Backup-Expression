@@ -1,0 +1,419 @@
+root@Jenkins:/home/twixor# crontab -l
+# Edit this file to introduce tasks to be run by cron.
+
+# Each task to run has to be defined through a single line
+# indicating with different fields when the task will be run
+# and what command to run for the task
+#
+# To define the time you can provide concrete values for
+# minute (m), hour (h), day of month (dom), month (mon),
+# and day of week (dow) or use '*' in these fields (for 'any').
+#
+# Notice that tasks will be started based on the cron's system
+# daemon's notion of time and timezones.
+#
+# Output of the crontab jobs (including errors) is sent through
+# email to the user the crontab file belongs to (unless redirected).
+#
+# For example, you can run a backup of all your user accounts
+# at 5 a.m every week with:
+# 0 5 * * 1 tar -zcf /var/backups/home.tgz /home/
+#
+# For more information see the manual pages of crontab(5) and cron(8)
+#
+# m h  dom mon dow   command
+
+* * * * * /usr/sbin/logrotate /etc/logrotate.d/nginx
+
+#0 0 * * * /opt/automatic_dump/automatic_dump_script.sh > /opt/automatic_dump/cron-output.log 2>&1
+# server updown status is logged in serverstatus_log_DAte.log file
+* * * * * /root/devopsscript/mysql_server_updown_status.sh
+0 11 * * * /root/devopsscript/waba_month_mailstatus.sh >>  /root/devopsscript/waba_month.log
+# >> /root/devopsscript/server_updown_log.log
+0 23 * * * /root/devopsscript/devops_maintence_11pm.sh >> /root/devopsscript/devops_maintenance.log
+*/2 * * * * /root/devopsscript/server_utilization_mail.sh >> /root/devopsscript/server_usage_mail.log
+* * * * * /root/MONITORING/server_utilization_status.sh >> /root/MONITORING/output.log 2>&1
+* * * * * /root/MONITORING/ server_utilization_mail_critical.sh >> /root/MONITORING/output.log 2>&1
+* * * * * /root/DUMP/monitor_zones_new.sh >> /root/DUMP/monitor_zones_new.log 2>&1
+
+#0 * * * * /root/devopsscript/requested_server_utlization_mail.sh >> /root/devopsscript/10_minutes.log 2>&1
+
+
+
+
+#* * * * * /opt/appiyo_newsetup/check_config_reload_nginx.sh >> /opt/appiyo_newsetup/nginx_logs.log
+#* * * * * /opt/appiyo_newsetup/check_ram_route_server.sh >> /opt/appiyo_newsetup/ram_logs.log
+* * * * * /root/DISK-ALERT/ram_disk_usage.sh
+0 */1 * * * /root/DISK-ALERT/RAM_USAGE.sh
+0 */1 * * * /root/DISK-ALERT/diskSpaceAlert.sh
+0 */6 * * * /root/DUMP/diskSpaceAlert.sh >> /root/DUMP/cron_logs.log
+#* * * * * /root/DUMP/api-test.sh >> /root/DUMP/cron_logs.log
+* * * * * /root/DUMP/vps_monitor.sh >> /root/DUMP/cron_logs.log
+* * * * * /root/DUMP/kissht_cron.sh >> /root/DUMP/cron_logs.log
+0 21 * * * /root/DUMP/health_homes_daily.sh >> /root/DUMP/cron_logs.log
+0 * * * * /root/DUMP/cmrl_hourly.sh >> /root/DUMP/cron_logs.log
+45 0 * * * /root/DUMP/cmrl_daily.sh >> /root/DUMP/cron_logs.log
+01 0 * * * /root/DUMP/12_AM_daily.sh >> /root/DUMP/cron_logs.log
+0 6 * * * /root/DUMP/6_AM_daily.sh >> /root/DUMP/6AM_cron_logs.log
+* * * * * /root/DUMP/half_an_hour.sh >> /root/DUMP/cron_logs.log
+0 16 * * * /root/DUMP/4_PM_daily.sh >> /root/DUMP/cron_logs.log
+0 9 * * * /root/DUMP/9_AM_daily.sh >> /root/DUMP/cron_logs.log
+0 22 * * * /root/DUMP/10_PM_daily.sh >> /root/DUMP/cron_logs.log
+* * * * * /root/DUMP/HealthyHomes_appiyouat_cron.sh >> /root/DUMP/cron_logs.log
+* * * * * /root/DUMP/monitor_zones.sh >> /root/DUMP/cron_logs.log
+0,15,30,45 * * * * /root/DUMP/every_15_minutes.sh >> /root/DUMP/cron_logs.log
+#0 23 * * * /root/DUMP/cmrl_unbookedpassengers_11pm.sh >> /root/DUMP/cron_logs.log
+#0 * * * * /root/devopsscript/server_utilization_mail.sh >> /root/devopsscript/server_usage_mail.log
+*/5 * * * * /root/DUMP/every_5_minutes.sh >> /root/DUMP/cron_logs.log
+30 18 * * * /root/DUMP/6_30_PM_daily.sh >> /root/DUMP/cron_logs.log
+0 10 * * * /root/DUMP/10_AM_daily.sh >> /root/DUMP/cron_logs.log
+#0 23 * * * /root/devopsscript/devops_maintence_11pm.sh >> /root/devopsscript/devops_maintenance.log
+#*/5 * * * * /root/DUMP/2_AM_daily.sh >> /root/DUMP/2_AM_daily.log
+*/1 * * * * /root/DUMP/every_1_minute.sh >> /root/DUMP/every_1_minute_dns.log
+
+* * * * * /root/DUMP/every_1_minute_temp.sh >> /root/DUMP/every_1_minute_dns_temp.log
+
+30 15 * * * /root/DUMP/11_30_AM_everyday.sh >> /root/DUMP/cron_logs.log
+0 11 * * * /root/DUMP/11_AM_everyday.sh >> /root/DUMP/cron_logs.log
+
+0 10 * * * /root/loki/loki_logs_backup/chunks/script.sh
+
+#*/1 * * * * /root/loki/version2.sh
+#* * * * * /root/loki/version2.sh
+
+0 1 * * * /root/DUMP/12_30_AM_daily.sh >> /root/DUMP/mari_cron_logs.log
+
+30 4 * * * /root/DUMP/ison_sftp_curl.sh >> /root/DUMP/ison_sftp_curl.log
+#*/5 * * * * /root/DUMP/goibibo_after_12_hour.sh >> /root/DUMP/goibibo_after_12_hour.log
+
+0 */12 * * * /root/DUMP/phonepay_every_12hrs.sh >> /root/DUMP/phonepay_every_12hrs.log
+50 23 * * * /root/DUMP/ecom_express_1150PM.sh >> /root/DUMP/ecom_express_1150PM.log
+*/5 * * * * /root/DUMP/ecom_express_every_1_minute.sh >> /root/DUMP/ecom_express_every_1_minute.log
+*/5 * * * * /root/DUMP/dmi_every_5min.sh >> /root/DUMP/dmi_every_5min.log
+*/6 * * * * /root/DUMP/dmi_2nd_every_5min.sh >> /root/DUMP/dmi_2nd_every_5min.log
+*/7 * * * * /root/DUMP/dmi_3rd_every_5min.sh >> /root/DUMP/dmi_3rd_every_5min.log
+#* * * * * /root/MONITORING/server_utilization_status.sh >> /root/MONITORING/output.log 2>&1
+*/5 * * * * /root/DUMP/taneira_every_5_min.sh >> /root/DUMP/taneira_every_5_min.log
+* * * * * /root/DUMP/check_jio_mysql.sh >> /root/DUMP/jio_mysql_cron_logs.log
+*/5 * * * * /root/DUMP/myntra_2hr.sh >> /root/DUMP/myntra_2hr.log
+0 9 * * * /root/DUMP/birla_9am_everyday.sh >> /root/DUMP/birla_9am_everyday.log
+*/1 * * * * /root/DUMP/tanlaSurvey_two_hoursNudge.sh >> /root/DUMP/tanlaSurvey_two_hoursNudge.log
+*/1 * * * * /root/DUMP/ecommerce_every_5minutes.sh >> /root/DUMP/ecommerce_every_5minutes.log
+0 1 * * * /root/DUMP/tata_digital_1_AM_daily.sh >> /root/DUMP/tata_digital_1_AM_daily.log
+0 6 * * * /root/DUMP/NPCI_every_6oclk.sh >> /root/DUMP/NPCI_every_6oclk.log`
+*/5 * * * * /root/DUMP/prod_ecom_every_1min.sh >> /root/DUMP/prod_ecom_every_1min.log
+0 1 * * * /root/DUMP/tata_digital_coupons_every_day.sh >> /root/DUMP/tata_digital_coupons_every_day.log
+50 23 * * * /root/DUMP/prod_ecom_express_1150PM.sh >> /root/DUMP/prod_ecom_express_1150PM.log
+
+0 9 * * * /root/DUMP/flipkart_cron_9am.sh >> /root/DUMP/flipkart_cron_9am.log
+0 9 * * * /root/DUMP/flipkart_RR_CSAT_cron_9am.sh >> /root/DUMP/flipkart_RR_CSAT_cron_9am.log
+0 9 * * * /root/DUMP/flipkart_CSAT_cron_9am.sh >> /root/DUMP/flipkart_CSAT_cron_9am.log
+0 9 * * * /root/DUMP/flipkart_RR_cron_9am.sh >> /root/DUMP/flipkart_RR_cron_9am.log
+0 9 * * * /root/DUMP/flipkart_6_temp_cron_everyday_9am.sh >> /root/DUMP/flipkart_6_temp_cron_everyday_9am.log
+
+0 7 * * *  /root/DUMP/hpcl_cash_memo.sh >> /root/DUMP/hpcl_cash_memo.log
+0 6 * * * /root/DUMP/hpcl_daily_6amFuel_price.sh >> /root/DUMP/hpcl_daily_6amFuel_price.log
+*/5 * * * * /root/DUMP/cmrl_every_5min.sh >> /root/DUMP/cmrl_every_5min.log
+
+30 23 * * * /root/DUMP/ecom_express_1150PM.sh >> /root/DUMP/ecom_express_1150PM.log
+
+40 23 * * * /root/DUMP/ecom_express_1150PM.sh >> /root/DUMP/ecom_express_1150PM.log
+
+30 23 * * * /root/DUMP/prod_ecom_express_1150PM.sh >> /root/DUMP/prod_ecom_express_1150PM.log
+40 23 * * * /root/DUMP/prod_ecom_express_1150PM.sh >> /root/DUMP/prod_ecom_express_1150PM.log
+
+*/10 * * * * /root/DUMP/every_10_minutes.sh >> /root/DUMP/every_10_minutes.log
+
+*/7 * * * * /root/DUMP/every_7_minutes.sh >> /root/DUMP/every_7_minutes.log
+*/9 * * * * /root/DUMP/every_9_minutes.sh >> /root/DUMP/every_9_minutes.log
+*/30 * * * * /root/DUMP/net_suite.sh >> /root/DUMP/net_suite.log
+# */15 * * * * /root/DUMP/policy_bazzar_every_15_min.sh >> /root/DUMP/policy_bazzar_every_15_min.log
+#*/2 * * * * /root/DUMP/cmrl_hpcl_monitoring.sh >> /root/DUMP/cmrl_hpcl_monitoring.log
+*/2 * * * * /root/DUMP/policy_bazzar_every_15_min.sh >> /root/DUMP/policy_bazzar_every_15_min.log
+0 16 * * * /root/DUMP/marinalongtime.sh >> /root/DUMP/marinalongtime.log
+0 21 * * * /root/DUMP/09_00_PM_daily.sh >> /root/DUMP/09_00_PM_daily.log
+#30 9 * * * /root/DUMP/shiprocket_09_30AM.sh >> /root/DUMP/shiprocket_09_30AM.log
+15 6 * * * /root/DUMP/hpcl_retailFuelPrice_6am.sh >> /root/DUMP/hpcl_retailFuelPrice_6am.log
+20 12 * * * /root/
+
+*/1 * * * * /root/DUMP/marina_24_hr_every1_min.sh >> /root/DUMP/marina_24_hr_every1_min.log
+*/5 * * * * /root/DUMP/omic_24hr_every5mins.sh >> /root/DUMP/omic_24hr_every5mins.log
+*/5 * * * * /root/DUMP/marina_mdc_every_4min.sh >> /root/DUMP/marina_mdc_every_4min.log
+
+*/5 * * * * /root/DUMP/paytm.sh >> /root/DUMP/paytm.log
+
+0 9 * * * /root/DUMP/bajajFinance_everyday_9am.sh >> /root/DUMP/bajajFinance_everyday_9am.log
+
+30 9 * * * /root/DUMP/croma_meta_traffic.sh >> /root/DUMP/croma_meta_traffic.log
+
+#BOB
+0 6 * * * /root/DUMP/bob_daily_4AM_consolidatedReport.sh >> /root/DUMP/bob_daily_4AM_consolidatedReport.log
+
+##funcityCTWAEmailCron
+*/5 * * * * /root/DUMP/funcityCTWA.sh >> /root/DUMP/funcityCTWA.log
+
+
+#karix meta
+45 18 26 8 *  /root/DUMP/karixMeta26th_Aug.sh >> /root/DUMP/karixMeta26th_Aug.log
+30 9 27 8 * /root/DUMP/karixMeta27th_Aug_9_30_AM.sh >> /root/DUMP/karixMeta27th_Aug_9_30_AM.log
+45 13 27 8 * /root/DUMP/karixMeta27th_Aug_01_45_PM.sh >> /root/DUMP/karixMeta27th_Aug_01_45_PM.log
+45 18 27 8 * /root/DUMP/karixMeta27th_Aug_06_45_PM.sh >> /root/DUMP/karixMeta27th_Aug_06_45_PM.log
+#karix meta
+
+30 13 * * * /root/DUMP/Common_Service_Remainder_RCM_Cron_Marina_Dental.sh >> /root/DUMP/Common_Service_Remainder_RCM_Cron_Marina_Dental.log
+0 1 * * * /root/DUMP/Service_Remainder_Insert.sh >> /root/DUMP/Service_Remainder_Insert.log
+0 2 * * * /root/DUMP/media_id_cron_carousel_poc.sh >> /root/DUMP/media_id_cron_carousel_poc.log
+
+#*/2 * * * * /root/DUMP/every_2_minute.sh >> /root/DUMP/every_2_minute.log
+
+# piramal finance
+*/5 * * * * /root/DUMP/pirmalfinance_24hrs.sh >> /root/DUMP/pirmalfinance_24hrs.log
+
+#piramal finance
+
+#Durva Start
+
+#0 */2 * * * /root/DUMP/durva_every_2_hr_insert.sh >> /root/DUMP/durva_every_2_hr_insert.log
+#30 */2 * * * /root/DUMP/durva_every_2_hr_cron.sh >> /root/DUMP/durva_every_2_hr_cron.log
+#0 4 * * * /root/DUMP/durva_everyday_4_am_insert.sh >> /root/DUMP/durva_everyday_4_am_insert.log
+#0 10 * * * /root/DUMP/durva_everyday_10_am_cron.sh >> /root/DUMP/durva_everyday_10_am_cron.log
+#Durva End
+
+##Snitch
+#1 18 * * * /root/DUMP/snitch.sh >> /root/DUMP/snitch.log
+
+
+#tanshgStore
+*/1 * * * * /root/DUMP/tanishqStore_every_1min.sh >> /root/DUMP/tanishqStore_every_1min.log
+
+#tanshqStore
+
+
+#tanshqDiwali
+*/1 * * * * /root/DUMP/tanishqDiwali_every_1min.sh >> /root/DUMP/tanishqDiwali_every_1min.log
+#tanshqDiwali
+
+#TATA DIGITAL SFTP
+0 9 * * * /root/DUMP/Tatadigital_SFTP_mia.sh>> /root/DUMP/Tatadigital_SFTP_mia.log
+0 9 * * * /root/DUMP/Tatadigital_SFTP_Skinn.sh>> /root/DUMP/Tatadigital_SFTP_Skinn.log
+0 9 * * * /root/DUMP/Tatadigital_SFTP_Irth.sh>> /root/DUMP/Tatadigital_SFTP_Irth.log
+0 9 * * * /root/DUMP/Tatadigital_SFTP_Taneira.sh>> /root/DUMP/Tatadigital_SFTP_Taneira.log
+0 9 * * * /root/DUMP/Tatadigital_SFTP_titan_eye.sh>> /root/DUMP/Tatadigital_SFTP_titan_eye.log
+0 9 * * * /root/DUMP/Tatadigital_SFTP_watches.sh>> /root/DUMP/Tatadigital_SFTP_watches.log
+
+#TATA DIGITAL SFTP
+
+*/1 * * * * /root/DUMP/cr8_every_5min.sh >> /root/DUMP/cr8_every_5min.log
+
+
+#Trumeds
+*/1 * * * * /root/DUMP/trumeds.sh >> /root/DUMP/trumeds.log
+#Trumeds end
+
+
+#titan steller
+*/1 * * * * /root/DUMP/titansteller.sh >> /root/DUMP/titansteller.log
+
+#titan steller
+
+#Bharath Pe
+
+#*/1 * * * * /root/DUMP/bharath_pe_every_5_min_cron_uat.sh >> /root/DUMP/bharath_pe_every_5_min_cron_uat.log
+
+#Bharath Pe
+
+#CMRL
+
+0 */1 * * * /root/DUMP/cmrl_success_rate_every_1hr.sh >> /root/DUMP/cmrl_success_rate_every_1hr.log
+
+#CMRL
+
+#howzat
+*/1 * * * * /root/DUMP/howzat.sh >> /root/DUMP/howzat.log
+#howzat
+
+#bajajfinanceSME
+#0 9 * * * /root/DUMP/bajajfinanceSME.sh >> /root/DUMP/bajajfinanceSME.log
+#bajajfinanceSME
+
+#Vmart Referral
+*/1 * * * * /root/DUMP/vmart_every_minute_uat.sh >> /root/DUMP/vmart_every_minute_uat.log
+
+#Unlimited Referral
+*/1 * * * * /root/DUMP/unlimited_every_minute_uat.sh >> /root/DUMP/unlimited_every_minute_uat.log
+
+
+#Vmart Referral live
+*/5 * * * * /root/DUMP/vmart_initial_nudge_live.sh >> /root/DUMP/vmart_initial_nudge_live.log
+*/5 * * * * /root/DUMP/vmart_first_rm_nudge_live.sh >> /root/DUMP/vmart_first_rm_nudge_live.log
+*/5 * * * * /root/DUMP/vmart_second_rm_nudge_live.sh >> /root/DUMP/vmart_second_rm_nudge_live.log
+*/5 * * * * /root/DUMP/vmart_third_rm_nudge_live.sh >> /root/DUMP/vmart_third_rm_nudge_live.log
+*/5 * * * * /root/DUMP/vmart_fourth_rm_nudge_live.sh >> /root/DUMP/vmart_fourth_rm_nudge_live.log
+
+
+#Unlimited Referral live
+*/5 * * * * /root/DUMP/unlimited_initial_nudge_live.sh >> /root/DUMP/unlimited_initial_nudge_live.log
+*/5 * * * * /root/DUMP/unlimited_first_rm_nudge_live.sh >> /root/DUMP/unlimited_first_rm_nudge_live.log
+*/5 * * * * /root/DUMP/unlimited_second_rm_nudge_live.sh >> /root/DUMP/unlimited_second_rm_nudge_live.log
+*/5 * * * * /root/DUMP/unlimited_third_rm_nudge_live.sh >> /root/DUMP/unlimited_third_rm_nudge_live.log
+*/5 * * * * /root/DUMP/unlimited_fourth_rm_nudge_live.sh >> /root/DUMP/unlimited_fourth_rm_nudge_live.log
+
+#Tatadigital OPTOUT CRON
+30 0 * * * /root/DUMP/tatadigitalOptout.sh >> /root/DUMP/tatadigitalOptout.log
+
+#pinelabs
+*/2 * * * * /root/DUMP/pinelabs_live.sh>> /root/DUMP/pinelabs_live.logi
+
+
+#UAT Hyundai RCSi:
+10 0 * * * /root/DUMP/hyundaiRCS_daily_12_10AM.sh >> /root/DUMP/hyundaiRCS_daily_12_10AM.log
+10 1 * * * /root/DUMP/hyundaiRCS_daily_12_40AM.sh >> /root/DUMP/hyundaiRCS_daily_12_40AM.log
+
+#Live Hyundai RCS:
+10 0 * * * /root/DUMP/hyundaiRCS_live_daily_12_10AM.sh >> /root/DUMP/hyundaiRCS_live_daily_12_10AM.log
+10 1 * * * /root/DUMP/hyundaiRCS_Live_daily_01_10AM.sh >> /root/DUMP/hyundaiRCS_Live_daily_01_10AM.log
+
+
+#Croma OL Campaign 70 Hrs Nudge
+*/5 * * * * /root/DUMP/cromaOLCampaign_70hrs_nudge.sh >> /root/DUMP/cromaOLCampaign_70hrs_nudge.log
+#Croma OL Campaign 5PM Nudge
+* 17 * * * /root/DUMP/cromaOLCampaign_fivePM_nudge.sh >> /root/DUMP/cromaOLCampaign_fivePM_nudge.log
+
+#pinelabs
+
+
+#pressto_carousel #every sunday
+0 0 * * 0 /root/DUMP/pressto_carousel_nudge.sh >> /root/DUMP/pressto_carousel_nudge.log
+#pressto_carousel
+
+#bharat_ #every sunday
+0 0 * * 0 /root/DUMP/bharat_yatra_carousel.sh >> /root/DUMP/bharat_yatra_carousel.log
+#bharat
+
+#caratlane_carousel_links #every sunday
+0 0 * * 0 /root/DUMP/caratlane_carousel_links.sh>> /root/DUMP/caratlane_carousel_links.log
+#caratlane_carousel_links.log
+
+#aravind_store_carousel_links #every sunday
+0 0 * * 0 /root/DUMP/aravindStoreCarousel_links.sh>> /root/DUMP/aravindStoreCarousel_links.log
+
+
+#Howzat Wallet Payment
+*/5 * * * * /root/DUMP/howzat_payment_every_5minutes.sh >> /root/DUMP/howzat_payment_every_5minutes.log
+*/5 * * * * /root/DUMP/howzat_payment_every_5minutes_prod.sh >> /root/DUMP/howzat_payment_every_5minutes_prod.log
+
+#Invest Bank
+*/5 * * * * /root/DUMP/investbank_removedCard_api_every_5min.sh >> /root/DUMP/investbank_removedCard_api_every_5min.log
+
+#Bandhan Bank
+*/5 * * * * /root/DUMP/bandhanbank_every5mins.sh >> /root/DUMP/bandhanbank_every5mins.log
+
+
+
+#Max Fashion
+0 10 * * * /root/DUMP/max_fashion_o2o.sh >> /root/DUMP/max_fashion_o2o.log
+
+#jungleerummy
+#*/1 * * * * /root/DUMP/junglee_rummy.sh >> /root/DUMP/junglee_rummy.log
+
+*/1 * * * * /root/DUMP/junglee_rummy_live.sh >> /root/DUMP/junglee_rummy_live.log
+#junglee_rummy
+
+#Tanishq CTWA
+*/5 * * * * /root/DUMP/tanishqCTWA_48hrs_every5mins.sh >> /root/DUMP/tanishqCTWA_48hrs_every5mins.log
+
+
+#vmart
+*/2 * * * * /root/DUMP/ultimate.sh >> /root/DUMP/ultimate.log
+#vmart
+
+
+#npci
+0 9 * * FRI /root/DUMP/npci_sftp.sh >> /root/DUMP/npci_sftp.log
+#npci
+
+#shiprocket11day cron
+0 9 * * * /root/DUMP/shiprocket_food.sh >> /root/DUMP/shiprocket_food.log
+##shiprocket11day cron
+*/10 * * * * /root/MONITORING/backup_nginx-access.sh
+31 20 * * * /root/MONITORING/clear_diskspace.sh
+
+#policy bassae stopped on 24 DEC 25 ticket id: #23256
+#*/1 * * * * /root/DUMP/policybazzar_partner.sh >> /root/DUMP/policybazzar_partner.log
+#policy bazzar
+#paisaBusinessPersonal
+
+*/1 * * * * /root/DUMP/paisa_bazzar_busines_personal.sh >> /root/DUMP/paisa_bazzar_busines_personal.log
+
+#paisaBusinessPersonal
+#*/1 * * * * /root/DUMP/policybazzar_partner_uat.sh >> /root/DUMP/policybazzar_partner_uat.log
+
+
+
+#paisabazzar business uat
+*/1 * * * * /root/DUMP/UAT_paisa_bazzar_busines_personal.sh >> /root/DUMP/UAT_paisa_bazzar_busines_personal.log
+
+#paisabazzar business uat
+
+#Yesbank_lei 5min Nudge
+*/5 * * * * /root/DUMP/Yesbank_lei_fiveMin_nudge.sh >> /root/DUMP/Yesbank_lei_fiveMin_nudge.log
+
+
+#jungleerummy delete cron
+
+*/5 * * * * /root/DUMP/jungleerummydeletenumber.sh >> /root/DUMP/jungleerummydeletenumber.log
+
+#TATA NEU SCHEDULER
+*/5 * * * * /root/DUMP/tataneu.sh >> /root/DUMP/tataneu.log
+
+#jubgllee rummyy delete cron
+
+#Mehta Hospital Reminder Cron(strat)
+
+0 6 * * * /root/DUMP/mehta_hospital_everyday_6am.sh >> /root/DUMP/mehta_hospital_everyday_6am.log
+0 7 * * * /root/DUMP/mehta_hospital_campaign_7am.sh >> /root/DUMP/mehta_hospital_campaign_7am.log
+* * * * * /root/DUMP/mehta_hospital_roomservice_1min.sh >> /root/DUMP/mehta_hospital_roomservice_1min.log
+15 20 * * * /root/DUMP/mehta_hospital_feedback_8pm_cron.sh >> /root/DUMP/mehta_hospital_feedback_8pm_cron.log
+*/10 * * * * /root/DUMP/mehta_hospital_onboarding_eve10mins.sh >> /root/DUMP/mehta_hospital_onboarding_eve10mins.log
+
+#Mehta Hospital Reminder Cron(end)
+
+#Kirana
+
+0 */6 * * * /root/DUMP/kirana_allstore_order_count_every_6hr.sh >> /root/DUMP/kirana_allstore_order_count_every_6hr.log
+0 6 * * * /root/DUMP/Store_Auto_Open_at_6_AM.sh >> /root/DUMP/Store_Auto_Open_at_6_AM.log
+0 0 * * * /root/DUMP/Store_Auto_Close_at_12_AM.sh >> /root/DUMP/Store_Auto_Close_at_12_AM.log
+0 6 * * * /root/DUMP/Kirana_Store_Auto_Open_at_6_AM_Prod.sh >> /root/DUMP/Kirana_Store_Auto_Open_at_6_AM_Prod.log
+0 0 * * * /root/DUMP/Kirana_Store_Auto_Close_at_12_AM_Prod.sh >> /root/DUMP/Kirana_Store_Auto_Close_at_12_AM_Prod.log
+
+#Kirana
+
+*/5 * * * * /root/DUMP/tanishq_48hour_nudge.sh >> /root/DUMP/tanishq_48hour_nudge.log
+
+
+#CRIS
+0 */1 * * * /root/DUMP/cris_every_1_hour.sh >> /root/DUMP/cris_every_1_hour.log
+15 0 * * * /root/DUMP/cris_12_15_am.sh >> /root/DUMP/cris_12_15_am.log
+
+# CMRL
+
+0 10 * * * /root/DUMP/prod_cmrl_zohosheet_daily_update.sh >> /root/DUMP/prod_cmrl_zohosheet_daily_update.log
+
+
+#Credit Vidya SFTP Report
+30 0 * * * /root/DUMP/credit_vidya.sh >> /root/DUMP/credit_vidya.log
+
+#Credit Vidya Nudges
+*/1 * * * * /root/DUMP/credit_vidya_nudges.sh >> /root/DUMP/credit_vidya_nudges.log
+
+
+#Adani MI Status Hourly report
+#0 7-22 * * * /root/DUMP/adani_mi_status_hourly.sh >> /root/DUMP/adani_mi_status_hourly.log
+
+#Adani MI Status Daily report
+#15 22 * * * /root/DUMP/adani_mi_status_daily.sh >> /root/DUMP/adani_mi_status_daily.log
+
+#Telefonica Domain
+#* * * * * /root/devopsscript/telefonica_website_updown_status.sh >> /root/devopsscript/telefonica_output.log 2>&1
+
+0 */4 * * * /bin/bash /mnt/docker_log_cleanup.sh >> /var/log/docker_cleanup.log 2>&1

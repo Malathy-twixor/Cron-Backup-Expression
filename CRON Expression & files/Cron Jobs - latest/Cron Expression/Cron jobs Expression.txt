@@ -1,0 +1,66 @@
+
+# Edit this file to introduce tasks to be run by cron.
+#
+# Each task to run has to be defined through a single line
+# indicating with different fields when the task will be run
+# and what command to run for the task
+#
+# To define the time you can provide concrete values for
+# minute (m), hour (h), day of month (dom), month (mon),
+# and day of week (dow) or use '*' in these fields (for 'any').
+#
+# Notice that tasks will be started based on the cron's system
+# daemon's notion of time and timezones.
+#
+# Output of the crontab jobs (including errors) is sent through
+# email to the user the crontab file belongs to (unless redirected).
+#
+# For example, you can run a backup of all your user accounts
+# at 5 a.m every week with:
+# 0 5 * * 1 tar -zcf /var/backups/home.tgz /home/
+#
+# For more information see the manual pages of crontab(5) and cron(8)
+#
+# m h  dom mon dow   command
+
+0 5 * * * /cronuser/CRON_JOBS/malabarwasftp.sh >> /cronuser/CRON_JOBS/malabarwasftp.log
+*/1 * * * * /home/cronuser/CRON_JOBS/dr_lal_nudges.sh >> /home/cronuser/CRON_JOBS/dr_lal_nudges.log
+#*/1 * * * * /home/cronuser/CRON_JOBS/credit_vidya_nudges.sh >> /home/cronuser/CRON_JOBS/credit_vidya_nudges.log
+*/5 * * * * /home/cronuser/CRON_JOBS/snitch_price_every_5_mins_nudges.sh >> /home/cronuser/CRON_JOBS/snitch_price_every_5_mins_nudges.log
+
+
+#Adani MI Status Hourly report
+0 7-22 * * * /home/cronuser/CRON_JOBS/adani_mi_status_hourly.sh >> /home/cronuser/CRON_JOBS/adani_mi_status_hourly.log
+#Adani MI Status Daily report
+15 22 * * * /home/cronuser/CRON_JOBS/adani_mi_status_daily.sh >> /home/cronuser/CRON_JOBS/adani_mi_status_daily.log
+
+#Funcity Easybuy daily report
+0 */2 * * * /home/cronuser/CRON_JOBS/funcity_easybuy_everyday_report.sh >> /home/cronuser/CRON_JOBS/funcity_easybuy_everyday_report.log
+
+#Funcity Esaybuy Daily 80% Alert mail
+*/5 * * * * /home/cronuser/CRON_JOBS/funcity_easybuy_80_precentage_alert_mail.sh >> /home/cronuser/CRON_JOBS/funcity_easybuy_80_precentage_alert_mail.log
+
+#LIXIL - NPS
+0 * * * * /home/cronuser/CRON_JOBS/lixilTokenGeneration.sh >> /home/cronuser/CRON_JOBS/lixilTokenGeneration.log
+
+#Mehta Hospital Cron Start
+* * * * * /home/cronuser/CRON_JOBS/mehta_hospital_homeservice_1min.sh >> /home/cronuser/CRON_JOBS/mehta_hospital_homeservice_1min.log
+0 6 * * * /home/cronuser/CRON_JOBS/mehta_hospital_homeservice_6am.sh >> /home/cronuser/CRON_JOBS/mehta_hospital_homeservice_6am.log
+#Mehta Hospital Cron End
+
+#Pradhan Mantri Start
+* * * * * /home/cronuser/CRON_JOBS/pradhan_mantri_1min.sh >> /home/cronuser/CRON_JOBS/pradhan_mantri_1min.log
+#Pradhan Mantri End
+
+#Airtel Payment Bank PKYC Start
+* * * * * /home/cronuser/CRON_JOBS/airtelPaymentBankingPKYC.sh >> /home/cronuser/CRON_JOBS/airtelPaymentBankingPKYC.log
+#Airtel Payment Bank PKYC End
+
+#Meesho Voice Start
+*/1 * * * * /home/cronuser/CRON_JOBS/meesho_voice_monitor.sh >> /home/cronuser/CRON_JOBS/meesho_voice_monitor.log
+#Meesho Voice End
+
+
+#Funcity Birthday Party Start
+*/5 * * * * /root/DUMP/funcity_birthday_party_nudge.sh >> /root/DUMP/funcity_birthday_party_nudge.log
+#Funcity Birthday Party End
